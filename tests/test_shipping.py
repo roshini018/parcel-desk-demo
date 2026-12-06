@@ -3,6 +3,7 @@ import unittest
 from parcel_desk.checkout.orders import order_total
 from parcel_desk.reporting import shipment_total
 from parcel_desk.shipping.carriers import DomesticCarrier, TrackedCarrier
+from parcel_desk.shipping.rates import quote_shipping
 
 
 class ShippingTests(unittest.TestCase):
@@ -22,3 +23,7 @@ class ShippingTests(unittest.TestCase):
     def test_unsupported_zone_is_rejected(self):
         with self.assertRaises(ValueError):
             order_total(1000, 250, "international")
+
+    def test_insurance_is_opt_in(self):
+        self.assertEqual(quote_shipping(750, "regional"), 550)
+        self.assertEqual(quote_shipping(750, "regional", insured=True), 725)
